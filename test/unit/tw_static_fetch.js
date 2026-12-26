@@ -24,7 +24,7 @@ test('fetch base64 with all possible bytes', async () => {
 });
 
 test('fetch not data:', () => {
-    assert.strictEqual(staticFetch('blob:https://turbowarp.org/54346944-16cf-4ce9-aed4-e1df8ad0d779'), null);
+    assert.strictEqual(staticFetch('blob:https://failfish-studio.github.io/54346944-16cf-4ce9-aed4-e1df8ad0d779'), null);
     assert.strictEqual(staticFetch('https://example.com/'), null);
     assert.strictEqual(staticFetch('http://example.com/'), null);
     assert.strictEqual(staticFetch('file:///etc/hosts'), null);

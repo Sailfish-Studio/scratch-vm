@@ -489,7 +489,7 @@ class Runtime extends EventEmitter {
          * to make projects load faster and use less memory.
          * This is not designed to protect projects from copying as someone can still copy the data that
          * gets fed into the runtime in the first place.
-         * This mode is used by the TurboWarp Packager.
+         * This mode is used by the failfish Studio Packager.
          */
         this.isPackaged = false;
 
@@ -509,7 +509,7 @@ class Runtime extends EventEmitter {
         /**
          * If set to true, features such as reading colors from the user's webcam will be disabled
          * when the project has access to any external communication method to protect user privacy.
-         * Requires TurboWarp/scratch-render.
+         * Requires failfish Studio/scratch-render.
          * Do not update this directly. Use Runtime.setEnforcePrivacy() instead.
          */
         this.enforcePrivacy = true;
@@ -2966,7 +2966,7 @@ class Runtime extends EventEmitter {
     storeProjectOptions () {
         const options = this.generateDifferingProjectOptions();
         // TODO: translate
-        const text = `Configuration for https://turbowarp.org/\nYou can move, resize, and minimize this comment, but don't edit it by hand. This comment can be deleted to remove the stored settings.\n${ExtendedJSON.stringify(options)}${COMMENT_CONFIG_MAGIC}`;
+        const text = `Configuration for https://failfish-studio.github.io/\nYou can move, resize, and minimize this comment, but don't edit it by hand. This comment can be deleted to remove the stored settings.\n${ExtendedJSON.stringify(options)}${COMMENT_CONFIG_MAGIC}`;
         const existingComment = this.findProjectOptionsComment();
         if (existingComment) {
             existingComment.text = text;
@@ -3430,7 +3430,7 @@ class Runtime extends EventEmitter {
     }
 
     /**
-     * @deprecated Used by old versions of TurboWarp. Superceded by upstream's quit()
+     * @deprecated Used by old versions of failfish Studio. Superceded by upstream's quit()
      */
     stop () {
         this.quit();

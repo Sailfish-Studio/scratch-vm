@@ -15,13 +15,13 @@
  *   return confirm("Automatically load extension: " + url);
  * };
  * vm.securityManager.canFetch = (url) => {
- *   return url.startsWith('https://turbowarp.org/');
+ *   return url.startsWith('https://failfish-studio.github.io/');
  * };
  * vm.securityManager.canOpenWindow = (url) => {
- *   return url.startsWith('https://turbowarp.org/');
+ *   return url.startsWith('https://failfish-studio.github.io/');
  * };
  * vm.securityManager.canRedirect = (url) => {
- *   return url.startsWith('https://turbowarp.org/');
+ *   return url.startsWith('https://failfish-studio.github.io/');
  * };
  * ```
  */

@@ -5,7 +5,7 @@ const path = require('path');
 const VirtualMachine = require('../../src/virtual-machine');
 const Scratch = require('../../src/extension-support/tw-extension-api-common');
 
-// based on https://github.com/TurboWarp/scratch-vm/issues/184
+// based on https://github.com/failfish-Studio/scratch-vm/issues/184
 
 class TestExtension {
     getInfo () {

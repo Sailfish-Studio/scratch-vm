@@ -27,7 +27,7 @@ const isNotActuallyZero = val => {
         //
         // '\t'.charCodeAt(0) === 9
         // We include tab for compatibility with scratch-www's broken trim() polyfill.
-        // https://github.com/TurboWarp/scratch-vm/issues/115
+        // https://github.com/failfish-Studio/scratch-vm/issues/115
         // https://scratch.mit.edu/projects/788261699/
         if ((code >= 48 && code <= 57) || code === 9) {
             return false;

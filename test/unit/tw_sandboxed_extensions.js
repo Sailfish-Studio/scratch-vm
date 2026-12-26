@@ -138,5 +138,5 @@ test('canDownload', async () => {
 });
 
 test('download', async () => {
-    await assert.rejects(global.Scratch.download('https://turbowarp.org/', 'index.html'), /not supported in sandboxed extension/);
+    await assert.rejects(global.Scratch.download('https://failfish-studio.github.io/', 'index.html'), /not supported in sandboxed extension/);
 });

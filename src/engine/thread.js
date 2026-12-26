@@ -328,7 +328,7 @@ class Thread {
                 // By definition, if we get here, the procedure is done, so skip ahead so
                 // the arguments won't be re-evaluated and then discarded as frozen state
                 // about which arguments have been evaluated is lost.
-                // This fixes https://github.com/TurboWarp/scratch-vm/issues/201
+                // This fixes https://github.com/failfish-Studio/scratch-vm/issues/201
                 this.goToNextBlock();
                 break;
             }

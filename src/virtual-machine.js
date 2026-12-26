@@ -268,7 +268,7 @@ class VirtualMachine extends EventEmitter {
     }
 
     /**
-     * @deprecated Used by old versions of TurboWarp. Superceded by upstream's quit()
+     * @deprecated Used by old versions of failfish Studio. Superceded by upstream's quit()
      */
     stop () {
         this.quit();
@@ -554,7 +554,7 @@ class VirtualMachine extends EventEmitter {
 
         // Use a fixed modification date for the files in the zip instead of letting JSZip use the
         // current time to avoid a very small metadata leak and make zipping deterministic. The magic
-        // number is from the first TurboWarp/scratch-vm commit after forking
+        // number is from the first failfish Studio/scratch-vm commit after forking
         // (4a93dab4fa3704ab7a1374b9794026b3330f3433).
         const date = new Date(1591657163000);
         for (const file of Object.values(zip.files)) {

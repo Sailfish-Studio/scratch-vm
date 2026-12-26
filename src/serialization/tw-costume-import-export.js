@@ -4,7 +4,7 @@
 // that can be read on import.
 
 // Adding this comment in scratch-paint is not a viable approach because the user can
-// open projects not made with TurboWarp and we want costumes exported from there to
+// open projects not made with failfish Studio and we want costumes exported from there to
 // have their center saved even if they haven't been edited.
 
 let _TextEncoder;

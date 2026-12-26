@@ -92,7 +92,7 @@ test('basic API', async t => {
     t.plan(9);
     const vm = new VirtualMachine();
     class MyExtension {}
-    setScript('https://turbowarp.org/1.js', () => {
+    setScript('https://failfish-studio.github.io/1.js', () => {
         t.assert.strictEqual(global.Scratch.vm, vm);
         t.assert.strictEqual(global.Scratch.renderer, vm.runtime.renderer);
         t.assert.strictEqual(global.Scratch.extensions.unsandboxed, true);
@@ -105,7 +105,7 @@ test('basic API', async t => {
 
         global.Scratch.extensions.register(new MyExtension());
     });
-    const extensions = await UnsandboxedExtensionRunner.load('https://turbowarp.org/1.js', vm);
+    const extensions = await UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/1.js', vm);
     t.assert.strictEqual(extensions.length, 1);
     t.assert.ok(extensions[0] instanceof MyExtension);
 });
@@ -118,7 +118,7 @@ test('multiple VMs loading extensions', async () => {
     class Extension2 {}
 
     let api1 = null;
-    setScript('https://turbowarp.org/1.js', async () => {
+    setScript('https://failfish-studio.github.io/1.js', async () => {
         // Even if this extension takes a while to register, we should still have our own
         // global.Scratch.
         await new Promise(resolve => setTimeout(resolve, 100));
@@ -129,15 +129,15 @@ test('multiple VMs loading extensions', async () => {
     });
 
     let api2 = null;
-    setScript('https://turbowarp.org/2.js', () => {
+    setScript('https://failfish-studio.github.io/2.js', () => {
         if (api2) throw new Error('already ran 2');
         api2 = global.Scratch;
         global.Scratch.extensions.register(new Extension2());
     });
 
     const extensions = await Promise.all([
-        UnsandboxedExtensionRunner.load('https://turbowarp.org/1.js', vm1),
-        UnsandboxedExtensionRunner.load('https://turbowarp.org/2.js', vm2)
+        UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/1.js', vm1),
+        UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/2.js', vm2)
     ]);
 
     assert.notStrictEqual(api1, api2);
@@ -157,11 +157,11 @@ test('register multiple extensions in one script', async () => {
     const vm = new VirtualMachine();
     class Extension1 {}
     class Extension2 {}
-    setScript('https://turbowarp.org/multiple.js', () => {
+    setScript('https://failfish-studio.github.io/multiple.js', () => {
         global.Scratch.extensions.register(new Extension1());
         global.Scratch.extensions.register(new Extension2());
     });
-    const extensions = await UnsandboxedExtensionRunner.load('https://turbowarp.org/multiple.js', vm);
+    const extensions = await UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/multiple.js', vm);
     assert.strictEqual(extensions.length, 2);
     assert.ok(extensions[0] instanceof Extension1);
     assert.ok(extensions[1] instanceof Extension2);
@@ -171,18 +171,18 @@ test('extension error results in rejection', async () => {
     const vm = new VirtualMachine();
     // The script will not load successfully
     await assert.rejects(
-        UnsandboxedExtensionRunner.load('https://turbowarp.org/404.js', vm),
+        UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/404.js', vm),
         /^Error: https:\/\/turbowarp\.org\/404\.js .*network/
     );
 });
 
 test('error thrown by script before registering results in rejection', async () => {
     const vm = new VirtualMachine();
-    setScript('https://turbowarp.org/throws.js', () => {
+    setScript('https://failfish-studio.github.io/throws.js', () => {
         throw new TypeError('Something went wrong');
     });
     await assert.rejects(
-        UnsandboxedExtensionRunner.load('https://turbowarp.org/throws.js', vm),
+        UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/throws.js', vm),
         error => (
             error.cause instanceof TypeError &&
             /^https:\/\/turbowarp\.org\/throws\.js .*runtime error: TypeError: Something went wrong$/
@@ -193,21 +193,21 @@ test('error thrown by script before registering results in rejection', async () 
 
     // Later extensions should still be able to load
     class MyExtension {}
-    setScript('https://turbowarp.org/works.js', () => {
+    setScript('https://failfish-studio.github.io/works.js', () => {
         global.Scratch.extensions.register(new MyExtension());
     });
-    const extensions = await UnsandboxedExtensionRunner.load('https://turbowarp.org/works.js', vm);
+    const extensions = await UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/works.js', vm);
     assert.strictEqual(extensions.length, 1);
     assert.ok(extensions[0] instanceof MyExtension);
 });
 
 test('non-Error thrown by script results in rejection', async () => {
     const vm = new VirtualMachine();
-    setScript('https://turbowarp.org/throws.js', () => {
+    setScript('https://failfish-studio.github.io/throws.js', () => {
         throw 'oops';
     });
     await assert.rejects(
-        UnsandboxedExtensionRunner.load('https://turbowarp.org/throws.js', vm),
+        UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/throws.js', vm),
         /^Error: https:\/\/turbowarp\.org\/throws\.js .*runtime error: Uncaught oops$/
     );
 });
@@ -234,10 +234,10 @@ test('data: URLs are not included in error messages', async () => {
 test('unrelated errors while script is loading are ignored', async () => {
     const vm = new VirtualMachine();
     class MyExtension {}
-    setScript('https://turbowarp.org/works.js', () => {
+    setScript('https://failfish-studio.github.io/works.js', () => {
         global.Scratch.extensions.register(new MyExtension());
     });
-    const promise = UnsandboxedExtensionRunner.load('https://turbowarp.org/works.js', vm);
+    const promise = UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/works.js', vm);
     // document.currentScript is not the extension's script here
     dispatchWindowError(new Error('Error from somewhere else'));
     const extensions = await promise;
@@ -247,7 +247,7 @@ test('unrelated errors while script is loading are ignored', async () => {
 
 test('ScratchX', async () => {
     const vm = new VirtualMachine();
-    setScript('https://turbowarp.org/scratchx.js', () => {
+    setScript('https://failfish-studio.github.io/scratchx.js', () => {
         const ext = {
             test: () => 2
         };
@@ -258,7 +258,7 @@ test('ScratchX', async () => {
         };
         global.ScratchExtensions.register('Test', descriptor, ext);
     });
-    const extensions = await UnsandboxedExtensionRunner.load('https://turbowarp.org/scratchx.js', vm);
+    const extensions = await UnsandboxedExtensionRunner.load('https://failfish-studio.github.io/scratchx.js', vm);
     assert.strictEqual(extensions.length, 1);
     assert.strictEqual(extensions[0].test(), 2);
 });
@@ -446,7 +446,7 @@ test('rewriteExtensionURL', async () => {
             };
         }
     }
-    setScript('https://turbowarp.org/rewritten.js', () => {
+    setScript('https://failfish-studio.github.io/rewritten.js', () => {
         global.Scratch.extensions.register(new RewrittenExtension());
     });
 
@@ -459,23 +459,23 @@ test('rewriteExtensionURL', async () => {
             };
         }
     }
-    setScript('https://turbowarp.org/original.js', () => {
+    setScript('https://failfish-studio.github.io/original.js', () => {
         global.Scratch.extensions.register(new OriginalExtension());
     });
 
     vm.securityManager.getSandboxMode = () => 'unsandboxed';
     vm.securityManager.rewriteExtensionURL = url => {
-        if (url === 'https://turbowarp.org/original.js') {
-            return 'https://turbowarp.org/rewritten.js';
+        if (url === 'https://failfish-studio.github.io/original.js') {
+            return 'https://failfish-studio.github.io/rewritten.js';
         }
         return url;
     };
 
-    await vm.extensionManager.loadExtensionURL('https://turbowarp.org/original.js');
+    await vm.extensionManager.loadExtensionURL('https://failfish-studio.github.io/original.js');
 
     assert.ok(createdRewrittenExtension, 'used rewritten extension');
-    assert.ok(vm.extensionManager.isExtensionURLLoaded('https://turbowarp.org/original.js'), 'marks original URL as loaded');
-    assert.ok(!vm.extensionManager.isExtensionURLLoaded('https://turbowarp.org/rewritten.js'), 'does not mark new URL as loaded');
+    assert.ok(vm.extensionManager.isExtensionURLLoaded('https://failfish-studio.github.io/original.js'), 'marks original URL as loaded');
+    assert.ok(!vm.extensionManager.isExtensionURLLoaded('https://failfish-studio.github.io/rewritten.js'), 'does not mark new URL as loaded');
 });
 
 test('canEmbed', async () => {

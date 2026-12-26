@@ -1,13 +1,13 @@
 {
-  "name": "scratch-vm",
+  "name": "@failfish-studio/scratch-vm",
   "version": "2.1.46",
   "description": "Virtual Machine for Scratch 3.0",
   "author": "Massachusetts Institute of Technology",
   "license": "MPL-2.0",
-  "homepage": "https://github.com/scratchfoundation/scratch-vm#readme",
+  "homepage": "https://failfish-studio.github.io/scratch-vm",
   "repository": {
     "type": "git",
-    "url": "https://github.com/scratchfoundation/scratch-vm.git"
+    "url": "https://github.com/failfish-Studio/scratch-vm.git"
   },
   "main": "./src/index.js",
   "files": [
@@ -35,7 +35,7 @@
     "events": "^3.3.0",
     "format-message": "6.2.1",
     "htmlparser2": "^12.0.0",
-    "scratch-parser": "github:TurboWarp/scratch-parser#master",
+    "scratch-parser": "github:failfish Studio/scratch-parser#master",
     "scratch-sb1-converter": "0.2.7",
     "scratch-translate-extension-languages": "^1.0.7",
     "text-encoding": "0.7.0",
@@ -47,7 +47,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@turbowarp/scratch-render-fonts": "^1.0.0",
-    "@turbowarp/scratch-storage": "github:TurboWarp/scratch-storage#develop",
+    "@turbowarp/scratch-storage": "github:failfish Studio/scratch-storage#develop",
     "adm-zip": "0.4.11",
     "callsite": "1.0.0",
     "copy-webpack-plugin": "^14.0.0",
@@ -57,8 +57,8 @@
     "js-md5": "0.7.3",
     "jsdoc": "4.0.5",
     "pngjs": "3.3.3",
-    "scratch-audio": "github:TurboWarp/scratch-audio#develop",
-    "scratch-render": "github:TurboWarp/scratch-render#develop",
+    "scratch-audio": "github:failfish Studio/scratch-audio#develop",
+    "scratch-render": "github:failfish Studio/scratch-render#develop",
     "tiny-worker": "2.3.0",
     "webpack": "^5.114.1",
     "webpack-cli": "^7.3.3",

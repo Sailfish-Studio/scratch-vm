@@ -1186,7 +1186,7 @@ const fixSporkCompatibility = function (blocks) {
             break;
         }
 
-        // Remove the disconnected argument reporters that older versions of TurboWarp saved due to the above.
+        // Remove the disconnected argument reporters that older versions of failfish Studio saved due to the above.
         case 'argument_reporter_string_number':
         case 'argument_reporter_boolean': {
             const parent = blocks[block.parent];

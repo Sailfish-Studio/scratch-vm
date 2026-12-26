@@ -4,7 +4,7 @@ const {test} = require('node:test');
 const VirtualMachine = require('../../src/virtual-machine');
 const Scratch = require('../../src/extension-support/tw-extension-api-common');
 
-// Based on https://github.com/TurboWarp/scratch-vm/pull/141
+// Based on https://github.com/failfish-Studio/scratch-vm/pull/141
 class TestExtensionUsingReturn {
     getInfo () {
         return {

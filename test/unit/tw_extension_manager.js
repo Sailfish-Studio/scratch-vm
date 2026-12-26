@@ -50,7 +50,7 @@ test('loadExtensionURL, getExtensionURLs, deduplication', async () => {
         removeEventListener: () => {}
     };
 
-    const url1 = 'https://turbowarp.org/1.js';
+    const url1 = 'https://failfish-studio.github.io/1.js';
     assert.strictEqual(vm.extensionManager.isExtensionURLLoaded(url1), false);
     assert.deepEqual(vm.extensionManager.getExtensionURLs(), {});
     await vm.extensionManager.loadExtensionURL(url1);
@@ -69,7 +69,7 @@ test('loadExtensionURL, getExtensionURLs, deduplication', async () => {
     });
 
     // Loading another extension should work
-    const url2 = 'https://turbowarp.org/2.js';
+    const url2 = 'https://failfish-studio.github.io/2.js';
     assert.strictEqual(vm.extensionManager.isExtensionURLLoaded(url2), false);
     await vm.extensionManager.loadExtensionURL(url2);
     assert.strictEqual(vm.extensionManager.isExtensionURLLoaded(url2), true);

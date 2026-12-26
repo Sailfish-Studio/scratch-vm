@@ -32,11 +32,11 @@ const animationFrameWrapper = callback => {
  *
  * Chrome on Windows: We think this is related to timer precision, where using rAF might be making Chrome
  * give us a more precise timer.
- * See https://github.com/TurboWarp/scratch-vm/issues/257.
+ * See https://github.com/failfish-Studio/scratch-vm/issues/257.
  *
  * Chrome on Android. Chrome throttles frame production when it does not believe there is an animation
  * happening. setInterval does not count as an animation, but rAF does.
- * See https://github.com/TurboWarp/scratch-vm/issues/343.
+ * See https://github.com/failfish-Studio/scratch-vm/issues/343.
  *
  * @param {number} framerate Intended framerate
  * @returns {boolean} true if no-op animation frame loop should be used

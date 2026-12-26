@@ -91,7 +91,7 @@ test('complex extension', async () => {
                 myMenu: ['abc', 'def', 123, true, false],
                 urls1: ['https://example.com/', 'https://example.org/']
             },
-            url: 'https://turbowarp.org/myextensiondocs.html'
+            url: 'https://failfish-studio.github.io/myextensiondocs.html'
         },
         {
             unusedGarbage: 10,
@@ -106,7 +106,7 @@ test('complex extension', async () => {
 
     const info = converted.getInfo();
     assert.strictEqual(info.id, 'sbxmyextension');
-    assert.strictEqual(info.docsURI, 'https://turbowarp.org/myextensiondocs.html');
+    assert.strictEqual(info.docsURI, 'https://failfish-studio.github.io/myextensiondocs.html');
 
     assert.deepEqual(info.blocks, [
         {
