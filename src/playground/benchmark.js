@@ -43,14 +43,14 @@ const importLoadSound = require('../import/load-sound');
 const soundMiddleware = new LoadingMiddleware();
 importLoadSound.loadSound = soundMiddleware.install(importLoadSound, importLoadSound.loadSound);
 
-const ScratchStorage = require('@turbowarp/scratch-storage');
+const ScratchStorage = require('@failfish-studio/scratch-storage');
 const VirtualMachine = require('..');
 const Runtime = require('../engine/runtime');
 
 const ScratchRender = require('scratch-render');
 const AudioEngine = require('scratch-audio');
-const ScratchSVGRenderer = require('@turbowarp/scratch-svg-renderer');
-const {loadFonts} = require('@turbowarp/scratch-render-fonts');
+const ScratchSVGRenderer = require('@failfish-studio/scratch-svg-renderer');
+const {loadFonts} = require('@failfish-studio/scratch-render-fonts');
 
 const Scratch = window.Scratch = window.Scratch || {};
 

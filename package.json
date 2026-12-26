@@ -25,9 +25,9 @@
     "watch": "webpack --watch"
   },
   "dependencies": {
-    "@turbowarp/json": "^0.1.2",
-    "@turbowarp/jszip": "^4.0.0",
-    "@turbowarp/nanolog": "^1.0.1",
+    "@failfish-studio/json": "^0.1.2",
+    "@failfish-studio/jszip": "^4.0.0",
+    "@failfish-studio/nanolog": "^1.0.1",
     "@vernier/godirect": "1.5.0",
     "canvas-toBlob": "1.0.0",
     "decode-html": "2.0.0",
@@ -42,12 +42,12 @@
     "uuid": "8.3.2"
   },
   "peerDependencies": {
-    "@turbowarp/scratch-svg-renderer": "^2.0.0"
+    "@failfish-studio/scratch-svg-renderer": "^2.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@turbowarp/scratch-render-fonts": "^1.0.0",
-    "@turbowarp/scratch-storage": "github:failfish Studio/scratch-storage#develop",
+    "@failfish-studio/scratch-render-fonts": "^1.0.0",
+    "@failfish-studio/scratch-storage": "github:failfish Studio/scratch-storage#develop",
     "adm-zip": "0.4.11",
     "callsite": "1.0.0",
     "copy-webpack-plugin": "^14.0.0",

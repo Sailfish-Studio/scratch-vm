@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const ScratchStorage = require('@turbowarp/scratch-storage');
+const ScratchStorage = require('@failfish-studio/scratch-storage');
 
 const ASSETS = path.join(__dirname, 'assets');
 

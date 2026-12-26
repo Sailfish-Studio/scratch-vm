@@ -1,5 +1,5 @@
 const EventEmitter = require('events');
-const ExtendedJSON = require('@turbowarp/json');
+const ExtendedJSON = require('@failfish-studio/json');
 const uuid = require('uuid');
 
 const ArgumentType = require('../extension-support/argument-type');

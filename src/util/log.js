@@ -1,4 +1,4 @@
-const nanolog = require('@turbowarp/nanolog');
+const nanolog = require('@failfish-studio/nanolog');
 nanolog.enable();
 
 module.exports = nanolog('vm');

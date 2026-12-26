@@ -2,7 +2,7 @@ const {test} = require('node:test');
 const assert = require('node:assert');
 const jsexecute = require('../../src/compiler/jsexecute');
 const Cast = require('../../src/util/cast');
-const {stringify} = require('@turbowarp/json');
+const {stringify} = require('@failfish-studio/json');
 
 const evaluateRuntimeFunction = (functionName, js = functionName) => {
     const functions = new Map();
